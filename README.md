@@ -510,7 +510,7 @@ MIT License — See LICENSE file for details
 
 **[👉 View Live Demo](https://minhphan0302.github.io/fabric-mirroring-monitor/)**
 
-Built with ❤️ for Data Engineering, Analytics & DataOps Portfolio
+Built with enthusiasm for Data Engineering, Analytics & DataOps Portfolio
 
 **Fabric Mirroring Monitor** v1.0.0 | December 2026
 
