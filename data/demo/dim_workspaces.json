@@ -1,0 +1,9 @@
+[
+  {
+    "workspace_id": "workspace-001",
+    "workspace_name": "Workspace-00",
+    "environment": "production",
+    "created_at": "2024-11-22T00:00:00Z",
+    "is_active": true
+  }
+]

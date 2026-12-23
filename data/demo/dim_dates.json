@@ -1,0 +1,57 @@
+[
+  {
+    "date_id": 20261217,
+    "full_date": "2026-12-17",
+    "year": 2026,
+    "month": 12,
+    "day": 17,
+    "day_name": "Thursday",
+    "week_of_year": 51,
+    "is_weekend": false,
+    "date_desc": "2026-12-17"
+  },
+  {
+    "date_id": 20261218,
+    "full_date": "2026-12-18",
+    "year": 2026,
+    "month": 12,
+    "day": 18,
+    "day_name": "Friday",
+    "week_of_year": 51,
+    "is_weekend": false,
+    "date_desc": "2026-12-18"
+  },
+  {
+    "date_id": 20261219,
+    "full_date": "2026-12-19",
+    "year": 2026,
+    "month": 12,
+    "day": 19,
+    "day_name": "Saturday",
+    "week_of_year": 51,
+    "is_weekend": true,
+    "date_desc": "2026-12-19"
+  },
+  {
+    "date_id": 20261220,
+    "full_date": "2026-12-20",
+    "year": 2026,
+    "month": 12,
+    "day": 20,
+    "day_name": "Sunday",
+    "week_of_year": 51,
+    "is_weekend": true,
+    "date_desc": "2026-12-20"
+  },
+  {
+    "date_id": 20261221,
+    "full_date": "2026-12-21",
+    "year": 2026,
+    "month": 12,
+    "day": 21,
+    "day_name": "Monday",
+    "week_of_year": 52,
+    "is_weekend": false,
+    "date_desc": "2026-12-21"
+  }
+]

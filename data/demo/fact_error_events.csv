@@ -1,0 +1,949 @@
+event_id,error_code,error_name,table_id,mirror_id,workspace_id,database_name,schema_name,table_name,severity,occurred_at,first_detected_at,last_detected_at,resolved_at,is_resolved,occurrence_count,error_message,affected_columns,remediation_script
+c5c9cee9-3311-d39c-e141-447ec901019e,DATA_TYPE_MISMATCH,Data Type Mismatch,77a7e8b7-5e70-f65f-9280-c5aa8dd4595b,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,audit,Transactions,CRITICAL,2026-12-18T20:58:48.767027,2026-12-18T20:58:48.767027,2026-12-20T04:58:48.767027,,False,16,DATA_TYPE_MISMATCH: Data Type Mismatch,[],
+96b9ac79-6246-c55b-e586-621bd148b793,TIMEOUT,Timeout,dbccc477-09e9-db0a-df46-529061ee411a,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,analytics,Products,LOW,2026-12-18T22:59:46.767027,2026-12-18T22:59:46.767027,2026-12-18T22:59:46.767027,2026-12-19T05:59:46.767027,True,3,TIMEOUT: Timeout,[],
+cb09b229-bbc0-4be2-2647-f6bb088199ff,G07,CDC Schema Change,dbccc477-09e9-db0a-df46-529061ee411a,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,analytics,Products,CRITICAL,2026-12-20T17:15:41.767027,2026-12-20T17:15:41.767027,2026-12-21T04:15:41.767027,,False,15,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Products
+-- Generated: 2026-12-22T08:37:35.767083
+
+ALTER TABLE dbo.Products
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Products
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Products
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Products
+WHERE OrderDate IS NOT NULL;"
+9bcf2134-1a5e-9679-7580-8f48242c5a8e,G07,CDC Schema Change,79c2d2e4-9ae1-a991-524f-93ff30307633,ec1b8ca1-f91e-1d4c-1ff4-9b7889463e85,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_004,audit,Events,HIGH,2026-12-17T21:21:51.767027,2026-12-17T21:21:51.767027,2026-12-18T05:21:51.767027,,False,18,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Events
+-- Generated: 2026-12-22T08:37:35.767089
+
+ALTER TABLE dbo.Events
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Events
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Events
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Events
+WHERE OrderDate IS NOT NULL;"
+6737c6c1-5d41-f694-7c58-da07d833c9ed,G07,CDC Schema Change,320f72c0-9dde-0188-9803-b22e7eece88d,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,analytics,Supplies,LOW,2026-12-21T12:36:05.767027,2026-12-21T12:36:05.767027,2026-12-22T22:36:05.767027,2026-12-23T14:36:05.767027,True,19,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Supplies
+-- Generated: 2026-12-22T08:37:35.767096
+
+ALTER TABLE dbo.Supplies
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Supplies
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Supplies
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Supplies
+WHERE OrderDate IS NOT NULL;"
+e2ec5a80-68a3-e88d-c5fc-83f10c9198d6,G07,CDC Schema Change,b788f5d1-ffe5-75f6-65ed-cfe34f2dad3f,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,warehouse,Accounts,LOW,2026-12-20T10:43:46.767027,2026-12-20T10:43:46.767027,2026-12-20T23:43:46.767027,2026-12-22T07:43:46.767027,True,12,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Accounts
+-- Generated: 2026-12-22T08:37:35.767103
+
+ALTER TABLE dbo.Accounts
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Accounts
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Accounts
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Accounts
+WHERE OrderDate IS NOT NULL;"
+91cad4fa-8a62-1ee0-b1cb-1241c60d5bdd,UNKNOWN,Unknown Error,b788f5d1-ffe5-75f6-65ed-cfe34f2dad3f,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,warehouse,Accounts,HIGH,2026-12-17T09:06:50.767027,2026-12-17T09:06:50.767027,2026-12-17T10:06:50.767027,,False,3,UNKNOWN: Unknown Error,[],
+a4b06baf-76ef-a593-2465-439327bb227d,UNKNOWN,Unknown Error,b64fa54a-8c61-1654-95da-75c1a21150f9,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,staging,Employees,HIGH,2026-12-20T02:26:44.767027,2026-12-20T02:26:44.767027,2026-12-21T18:26:44.767027,,False,19,UNKNOWN: Unknown Error,[],
+7fe03fb3-2adb-b185-1d1b-6bffccf1ab35,G07,CDC Schema Change,b64fa54a-8c61-1654-95da-75c1a21150f9,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,staging,Employees,MEDIUM,2026-12-19T18:04:50.767027,2026-12-19T18:04:50.767027,2026-12-20T23:04:50.767027,2026-12-20T10:04:50.767027,True,5,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Employees
+-- Generated: 2026-12-22T08:37:35.767119
+
+ALTER TABLE dbo.Employees
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Employees
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Employees
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Employees
+WHERE OrderDate IS NOT NULL;"
+d8617ad3-ae06-da58-d00f-e791d3217045,G07,CDC Schema Change,eec259dc-7f95-897c-276a-a6ced50755d9,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,warehouse,Inventory,LOW,2026-12-17T10:27:01.767027,2026-12-17T10:27:01.767027,2026-12-17T21:27:01.767027,2026-12-20T03:27:01.767027,True,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Inventory
+-- Generated: 2026-12-22T08:37:35.767126
+
+ALTER TABLE dbo.Inventory
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Inventory
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Inventory
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Inventory
+WHERE OrderDate IS NOT NULL;"
+78e47969-a868-10f2-f77b-ca1045cbb305,G07,CDC Schema Change,eec259dc-7f95-897c-276a-a6ced50755d9,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,warehouse,Inventory,LOW,2026-12-18T23:10:22.767027,2026-12-18T23:10:22.767027,2026-12-20T20:10:22.767027,2026-12-20T13:10:22.767027,True,12,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Inventory
+-- Generated: 2026-12-22T08:37:35.767132
+
+ALTER TABLE dbo.Inventory
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Inventory
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Inventory
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Inventory
+WHERE OrderDate IS NOT NULL;"
+9192248d-264f-5685-c01b-c0b698148d5d,G07,CDC Schema Change,90019ed4-0bb4-01e7-69f7-53f1501ba851,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,public,Channels,MEDIUM,2026-12-20T07:38:55.767027,2026-12-20T07:38:55.767027,2026-12-20T18:38:55.767027,2026-12-22T15:38:55.767027,True,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Channels
+-- Generated: 2026-12-22T08:37:35.767138
+
+ALTER TABLE dbo.Channels
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Channels
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Channels
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Channels
+WHERE OrderDate IS NOT NULL;"
+4906dff2-131f-a3cb-1753-1c6258399d24,G07,CDC Schema Change,1f15c7b6-7c16-128d-b2c0-8394e17f29e1,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,dbo,Regions,MEDIUM,2026-12-19T02:49:47.767027,2026-12-19T02:49:47.767027,2026-12-20T19:49:47.767027,,False,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Regions
+-- Generated: 2026-12-22T08:37:35.767143
+
+ALTER TABLE dbo.Regions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Regions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Regions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Regions
+WHERE OrderDate IS NOT NULL;"
+b11342ed-be67-78ae-4b64-54a10207c425,G07,CDC Schema Change,1f15c7b6-7c16-128d-b2c0-8394e17f29e1,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,dbo,Regions,LOW,2026-12-20T05:37:19.767027,2026-12-20T05:37:19.767027,2026-12-21T05:37:19.767027,,False,8,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Regions
+-- Generated: 2026-12-22T08:37:35.767152
+
+ALTER TABLE dbo.Regions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Regions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Regions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Regions
+WHERE OrderDate IS NOT NULL;"
+e0757c77-3e6a-9f0f-460e-047dcdd29ea8,FOREIGN_KEY,Foreign Key Violation,1f15c7b6-7c16-128d-b2c0-8394e17f29e1,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,dbo,Regions,LOW,2026-12-20T19:47:45.767027,2026-12-20T19:47:45.767027,2026-12-22T04:47:45.767027,,False,18,FOREIGN_KEY: Foreign Key Violation,[],
+c8a889ce-ad7a-d4bd-3858-b292dcfacb41,G07,CDC Schema Change,2c55aef7-f4e9-5734-5052-1700607796a3,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Logs,LOW,2026-12-19T15:29:10.767027,2026-12-19T15:29:10.767027,2026-12-21T00:29:10.767027,2026-12-21T11:29:10.767027,True,12,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Logs
+-- Generated: 2026-12-22T08:37:35.767162
+
+ALTER TABLE dbo.Logs
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Logs
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Logs
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Logs
+WHERE OrderDate IS NOT NULL;"
+38532cea-4358-a2f6-f780-97532c2f490b,G07,CDC Schema Change,2c55aef7-f4e9-5734-5052-1700607796a3,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Logs,LOW,2026-12-19T23:36:59.767027,2026-12-19T23:36:59.767027,2026-12-21T06:36:59.767027,,False,2,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Logs
+-- Generated: 2026-12-22T08:37:35.767167
+
+ALTER TABLE dbo.Logs
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Logs
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Logs
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Logs
+WHERE OrderDate IS NOT NULL;"
+e25e7a4d-d716-7da2-1cf1-550066ca8162,UNKNOWN,Unknown Error,b321bf21-4dd8-eb85-b04d-337677fc9703,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,analytics,Payments,CRITICAL,2026-12-18T09:58:56.767027,2026-12-18T09:58:56.767027,2026-12-18T13:58:56.767027,,False,8,UNKNOWN: Unknown Error,[],
+969b414d-564e-9559-6c04-dc65cddaef33,UNKNOWN,Unknown Error,b321bf21-4dd8-eb85-b04d-337677fc9703,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,analytics,Payments,LOW,2026-12-17T21:05:48.767027,2026-12-17T21:05:48.767027,2026-12-19T05:05:48.767027,2026-12-19T06:05:48.767027,True,20,UNKNOWN: Unknown Error,[],
+ac738ea3-bdd4-9e7b-e7a4-51f6a170a6a7,G07,CDC Schema Change,97fb613a-21f8-9d06-13f3-cade7a10013f,a3d70628-ece6-6fa2-fd51-66e6451b4cf3,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_010,public,Roles,CRITICAL,2026-12-22T07:25:05.767027,2026-12-22T07:25:05.767027,2026-12-22T13:25:05.767027,,False,18,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Roles
+-- Generated: 2026-12-22T08:37:35.767185
+
+ALTER TABLE dbo.Roles
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Roles
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Roles
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Roles
+WHERE OrderDate IS NOT NULL;"
+6994495a-3893-f86a-52d1-df4818516de0,G07,CDC Schema Change,5ffa46ef-14e4-180c-fe99-36a362dbc850,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Regions,MEDIUM,2026-12-19T11:15:49.767027,2026-12-19T11:15:49.767027,2026-12-20T22:15:49.767027,,False,16,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Regions
+-- Generated: 2026-12-22T08:37:35.767191
+
+ALTER TABLE dbo.Regions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Regions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Regions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Regions
+WHERE OrderDate IS NOT NULL;"
+7f6ee8b9-a5f0-8ee9-6d93-8d91e40aea6f,G07,CDC Schema Change,5ffa46ef-14e4-180c-fe99-36a362dbc850,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Regions,CRITICAL,2026-12-21T04:26:03.767027,2026-12-21T04:26:03.767027,2026-12-22T12:26:03.767027,2026-12-22T13:26:03.767027,True,7,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Regions
+-- Generated: 2026-12-22T08:37:35.767196
+
+ALTER TABLE dbo.Regions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Regions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Regions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Regions
+WHERE OrderDate IS NOT NULL;"
+46f7eab0-1181-210c-ff86-b2908d3b1d3a,G07,CDC Schema Change,5ffa46ef-14e4-180c-fe99-36a362dbc850,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Regions,HIGH,2026-12-21T19:27:25.767027,2026-12-21T19:27:25.767027,2026-12-23T08:27:25.767027,,False,9,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Regions
+-- Generated: 2026-12-22T08:37:35.767200
+
+ALTER TABLE dbo.Regions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Regions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Regions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Regions
+WHERE OrderDate IS NOT NULL;"
+9b09e8ec-28dc-6c41-16a0-a3c4dd45155a,G07,CDC Schema Change,588a3f87-f96d-40f8-bed6-3da08033f5c2,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,dbo,Supplies,MEDIUM,2026-12-18T19:10:36.767027,2026-12-18T19:10:36.767027,2026-12-19T22:10:36.767027,,False,6,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Supplies
+-- Generated: 2026-12-22T08:37:35.767206
+
+ALTER TABLE dbo.Supplies
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Supplies
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Supplies
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Supplies
+WHERE OrderDate IS NOT NULL;"
+ea809ef1-dd76-be46-c7ec-a32b129f7b40,G07,CDC Schema Change,588a3f87-f96d-40f8-bed6-3da08033f5c2,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,dbo,Supplies,HIGH,2026-12-17T09:58:34.767027,2026-12-17T09:58:34.767027,2026-12-17T17:58:34.767027,2026-12-19T10:58:34.767027,True,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Supplies
+-- Generated: 2026-12-22T08:37:35.767211
+
+ALTER TABLE dbo.Supplies
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Supplies
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Supplies
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Supplies
+WHERE OrderDate IS NOT NULL;"
+8a3fdda4-ec8a-f92d-be07-5d1e8ca65b79,CONNECTIVITY_ERROR,Connectivity Error,588a3f87-f96d-40f8-bed6-3da08033f5c2,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,dbo,Supplies,CRITICAL,2026-12-22T07:57:24.767027,2026-12-22T07:57:24.767027,2026-12-23T18:57:24.767027,2026-12-22T14:57:24.767027,True,17,CONNECTIVITY_ERROR: Connectivity Error,[],
+4ec8fead-3933-9d56-f779-bc5a9b39bcdd,G07,CDC Schema Change,5128b9b1-f8ed-e0ca-2015-6a7212e153a6,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,warehouse,Employees,MEDIUM,2026-12-21T21:58:46.767027,2026-12-21T21:58:46.767027,2026-12-22T19:58:46.767027,2026-12-22T02:58:46.767027,True,19,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Employees
+-- Generated: 2026-12-22T08:37:35.767222
+
+ALTER TABLE dbo.Employees
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Employees
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Employees
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Employees
+WHERE OrderDate IS NOT NULL;"
+b9a9783d-a1c3-3201-04a5-3ea3996096f3,G07,CDC Schema Change,7f7f6c0a-07c0-d116-a394-ed549e3c5a88,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,warehouse,Invoices,CRITICAL,2026-12-22T05:54:59.767027,2026-12-22T05:54:59.767027,2026-12-23T15:54:59.767027,2026-12-23T16:54:59.767027,True,18,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Invoices
+-- Generated: 2026-12-22T08:37:35.767228
+
+ALTER TABLE dbo.Invoices
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Invoices
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Invoices
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Invoices
+WHERE OrderDate IS NOT NULL;"
+816440c9-00d7-48de-864e-ab496fdb6b3a,G07,CDC Schema Change,92ec89af-13ae-c376-c359-810a71a6014c,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Customers,LOW,2026-12-18T16:11:51.767027,2026-12-18T16:11:51.767027,2026-12-19T10:11:51.767027,,False,8,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Customers
+-- Generated: 2026-12-22T08:37:35.767234
+
+ALTER TABLE dbo.Customers
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Customers
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Customers
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Customers
+WHERE OrderDate IS NOT NULL;"
+0a32e039-ac67-b1e3-9451-ac556dfe154a,G07,CDC Schema Change,92ec89af-13ae-c376-c359-810a71a6014c,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Customers,LOW,2026-12-19T22:13:35.767027,2026-12-19T22:13:35.767027,2026-12-20T16:13:35.767027,,False,12,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Customers
+-- Generated: 2026-12-22T08:37:35.767238
+
+ALTER TABLE dbo.Customers
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Customers
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Customers
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Customers
+WHERE OrderDate IS NOT NULL;"
+113af77f-b649-2ba9-0626-028f619401ea,G07,CDC Schema Change,11c58ef0-dd46-3c09-4752-87aa5408f9ac,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,staging,Roles,MEDIUM,2026-12-20T23:06:44.767027,2026-12-20T23:06:44.767027,2026-12-21T00:06:44.767027,2026-12-23T00:06:44.767027,True,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Roles
+-- Generated: 2026-12-22T08:37:35.767244
+
+ALTER TABLE dbo.Roles
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Roles
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Roles
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Roles
+WHERE OrderDate IS NOT NULL;"
+41562279-9f1b-95c0-60e7-62ccdb2f0e79,CONSTRAINT_VIOLATION,Constraint Violation,11c58ef0-dd46-3c09-4752-87aa5408f9ac,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,staging,Roles,MEDIUM,2026-12-18T15:41:04.767027,2026-12-18T15:41:04.767027,2026-12-19T02:41:04.767027,2026-12-19T07:41:04.767027,True,11,CONSTRAINT_VIOLATION: Constraint Violation,[],
+77805aa6-e8ac-3705-3615-f7bf1e69c925,G07,CDC Schema Change,11c58ef0-dd46-3c09-4752-87aa5408f9ac,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,staging,Roles,LOW,2026-12-20T01:54:35.767027,2026-12-20T01:54:35.767027,2026-12-20T22:54:35.767027,2026-12-20T22:54:35.767027,True,2,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Roles
+-- Generated: 2026-12-22T08:37:35.767254
+
+ALTER TABLE dbo.Roles
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Roles
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Roles
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Roles
+WHERE OrderDate IS NOT NULL;"
+b90852ad-ba2a-0e56-b152-5d8193e416c1,G07,CDC Schema Change,ccc56569-f9e8-a369-2999-b735dd56cc94,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,public,Payments,CRITICAL,2026-12-20T02:17:25.767027,2026-12-20T02:17:25.767027,2026-12-21T22:17:25.767027,2026-12-22T09:17:25.767027,True,5,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Payments
+-- Generated: 2026-12-22T08:37:35.767262
+
+ALTER TABLE dbo.Payments
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Payments
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Payments
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Payments
+WHERE OrderDate IS NOT NULL;"
+583ff4fa-9b82-6acc-1eb5-e3af73baf681,G07,CDC Schema Change,bc2cbb0d-dd33-4cc7-ab7f-089acd5f4822,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,public,Orders,CRITICAL,2026-12-21T09:51:22.767027,2026-12-21T09:51:22.767027,2026-12-21T13:51:22.767027,2026-12-24T02:51:22.767027,True,20,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Orders
+-- Generated: 2026-12-22T08:37:35.767268
+
+ALTER TABLE dbo.Orders
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Orders
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Orders
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Orders
+WHERE OrderDate IS NOT NULL;"
+db202446-bc5c-59a6-2db8-700f32195621,CONSTRAINT_VIOLATION,Constraint Violation,4cc9f5f2-e42e-5037-4a55-2ea08acbbe09,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Inventory,HIGH,2026-12-20T12:46:48.767027,2026-12-20T12:46:48.767027,2026-12-22T07:46:48.767027,2026-12-22T04:46:48.767027,True,7,CONSTRAINT_VIOLATION: Constraint Violation,[],
+d8a6775e-c5e8-7a2f-efd1-16f71006bb31,UNKNOWN,Unknown Error,4cc9f5f2-e42e-5037-4a55-2ea08acbbe09,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Inventory,CRITICAL,2026-12-21T12:12:11.767027,2026-12-21T12:12:11.767027,2026-12-22T11:12:11.767027,2026-12-21T16:12:11.767027,True,14,UNKNOWN: Unknown Error,[],
+557a41ae-5f80-a001-43d3-c039a968464e,G07,CDC Schema Change,4cc9f5f2-e42e-5037-4a55-2ea08acbbe09,e2acf72f-9e57-4f7a-a0ee-89aed453dd32,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Analytics_SRC_005,public,Inventory,LOW,2026-12-17T19:47:43.767027,2026-12-17T19:47:43.767027,2026-12-18T13:47:43.767027,,False,16,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Inventory
+-- Generated: 2026-12-22T08:37:35.767284
+
+ALTER TABLE dbo.Inventory
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Inventory
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Inventory
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Inventory
+WHERE OrderDate IS NOT NULL;"
+e90f5e41-8a4e-2f23-a118-918da1bc6fc4,G07,CDC Schema Change,c7b5b2bc-5a8a-aeca-1a50-aec3aabc25fa,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,audit,Events,HIGH,2026-12-18T23:27:27.767027,2026-12-18T23:27:27.767027,2026-12-20T13:27:27.767027,,False,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Events
+-- Generated: 2026-12-22T08:37:35.767290
+
+ALTER TABLE dbo.Events
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Events
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Events
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Events
+WHERE OrderDate IS NOT NULL;"
+068da54b-11fd-4499-64d6-59b5cfbcb3f5,DATA_TYPE_MISMATCH,Data Type Mismatch,64de82e6-e82c-7d7b-06e7-45f988bc539c,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,audit,Employees,CRITICAL,2026-12-17T11:27:40.767027,2026-12-17T11:27:40.767027,2026-12-18T12:27:40.767027,,False,11,DATA_TYPE_MISMATCH: Data Type Mismatch,[],
+8d798cbb-476a-243d-b4a7-e1f81f9dc276,CONSTRAINT_VIOLATION,Constraint Violation,64de82e6-e82c-7d7b-06e7-45f988bc539c,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,audit,Employees,LOW,2026-12-18T12:36:15.767027,2026-12-18T12:36:15.767027,2026-12-19T08:36:15.767027,2026-12-20T06:36:15.767027,True,17,CONSTRAINT_VIOLATION: Constraint Violation,[],
+e5daadb6-1f8d-ed82-1e7a-0afd4047c3c0,PERMISSION,Permission Denied,64de82e6-e82c-7d7b-06e7-45f988bc539c,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,audit,Employees,LOW,2026-12-20T04:29:02.767027,2026-12-20T04:29:02.767027,2026-12-21T11:29:02.767027,,False,11,PERMISSION: Permission Denied,[],
+b508d22a-d4af-5fc3-3ef6-fe3b14e0ba74,G07,CDC Schema Change,fcd6bdca-5876-fd09-f1fa-f665711533f3,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,audit,Users,HIGH,2026-12-19T17:29:12.767027,2026-12-19T17:29:12.767027,2026-12-21T10:29:12.767027,2026-12-20T07:29:12.767027,True,5,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Users
+-- Generated: 2026-12-22T08:37:35.767311
+
+ALTER TABLE dbo.Users
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Users
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Users
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Users
+WHERE OrderDate IS NOT NULL;"
+24c7cbc7-f00e-a06b-d9fc-b0a8c57981d2,G07,CDC Schema Change,fcd6bdca-5876-fd09-f1fa-f665711533f3,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,audit,Users,MEDIUM,2026-12-21T16:30:01.767027,2026-12-21T16:30:01.767027,2026-12-22T03:30:01.767027,,False,19,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Users
+-- Generated: 2026-12-22T08:37:35.767315
+
+ALTER TABLE dbo.Users
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Users
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Users
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Users
+WHERE OrderDate IS NOT NULL;"
+2bffda0f-97ea-9935-7fe5-645fd5ddca4c,PERMISSION,Permission Denied,71818dcf-379e-fc6e-5edb-0d3cb0b63bcf,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,analytics,Dimensions,MEDIUM,2026-12-20T20:12:36.767027,2026-12-20T20:12:36.767027,2026-12-22T18:12:36.767027,,False,7,PERMISSION: Permission Denied,[],
+8c0dc352-d59a-f62c-e8df-e2ab8c518536,G07,CDC Schema Change,71818dcf-379e-fc6e-5edb-0d3cb0b63bcf,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,analytics,Dimensions,CRITICAL,2026-12-21T14:44:18.767027,2026-12-21T14:44:18.767027,2026-12-21T21:44:18.767027,2026-12-23T02:44:18.767027,True,1,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Dimensions
+-- Generated: 2026-12-22T08:37:35.767325
+
+ALTER TABLE dbo.Dimensions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Dimensions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Dimensions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Dimensions
+WHERE OrderDate IS NOT NULL;"
+2ecc8d70-3fb1-5a72-2714-792c11f9d2a7,G07,CDC Schema Change,4882d73c-1c63-45ab-6e0e-d1e8585d3f86,ec1b8ca1-f91e-1d4c-1ff4-9b7889463e85,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_004,warehouse,Invoices,LOW,2026-12-18T01:20:51.767027,2026-12-18T01:20:51.767027,2026-12-18T23:20:51.767027,,False,11,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Invoices
+-- Generated: 2026-12-22T08:37:35.767330
+
+ALTER TABLE dbo.Invoices
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Invoices
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Invoices
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Invoices
+WHERE OrderDate IS NOT NULL;"
+c6f8a18d-b326-8350-c271-3769abb50b98,FOREIGN_KEY,Foreign Key Violation,c2dff335-5666-6f9f-53ac-2ab974672cd9,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,analytics,Employees,MEDIUM,2026-12-21T14:12:33.767027,2026-12-21T14:12:33.767027,2026-12-23T03:12:33.767027,,False,5,FOREIGN_KEY: Foreign Key Violation,[],
+4387dd86-a5ed-b40c-fa0c-85af6b3b43ca,G07,CDC Schema Change,c2dff335-5666-6f9f-53ac-2ab974672cd9,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,analytics,Employees,MEDIUM,2026-12-20T16:01:27.767027,2026-12-20T16:01:27.767027,2026-12-21T10:01:27.767027,2026-12-20T22:01:27.767027,True,20,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Employees
+-- Generated: 2026-12-22T08:37:35.767340
+
+ALTER TABLE dbo.Employees
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Employees
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Employees
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Employees
+WHERE OrderDate IS NOT NULL;"
+aa425d30-fc0b-9086-a099-8c08814e5fa4,G07,CDC Schema Change,c2dff335-5666-6f9f-53ac-2ab974672cd9,01a9e71f-de8a-774b-cf36-d58b47378190,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_001,analytics,Employees,LOW,2026-12-17T09:10:17.767027,2026-12-17T09:10:17.767027,2026-12-18T19:10:17.767027,,False,16,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Employees
+-- Generated: 2026-12-22T08:37:35.767345
+
+ALTER TABLE dbo.Employees
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Employees
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Employees
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Employees
+WHERE OrderDate IS NOT NULL;"
+4eb7422f-9519-b0be-2c93-30ef35b00beb,FOREIGN_KEY,Foreign Key Violation,5275eb94-14ae-af5c-e636-58c912d0498d,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,audit,Categories,LOW,2026-12-20T13:12:04.767027,2026-12-20T13:12:04.767027,2026-12-21T13:12:04.767027,,False,17,FOREIGN_KEY: Foreign Key Violation,[],
+e7babbf1-dd44-6c3b-6bc7-868ce458ab0a,CONSTRAINT_VIOLATION,Constraint Violation,5275eb94-14ae-af5c-e636-58c912d0498d,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,audit,Categories,CRITICAL,2026-12-18T10:19:11.767027,2026-12-18T10:19:11.767027,2026-12-18T18:19:11.767027,2026-12-20T08:19:11.767027,True,17,CONSTRAINT_VIOLATION: Constraint Violation,[],
+73dd45f0-501d-2327-c3b4-efc448cb5142,G07,CDC Schema Change,5275eb94-14ae-af5c-e636-58c912d0498d,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,audit,Categories,LOW,2026-12-22T00:17:29.767027,2026-12-22T00:17:29.767027,2026-12-22T16:17:29.767027,2026-12-24T22:17:29.767027,True,10,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Categories
+-- Generated: 2026-12-22T08:37:35.767360
+
+ALTER TABLE dbo.Categories
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Categories
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Categories
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Categories
+WHERE OrderDate IS NOT NULL;"
+6adabb79-f5a2-739d-5a34-54edf95987f7,G07,CDC Schema Change,8da0365b-f898-97b9-405c-acec877409a9,a65ed389-b74d-0fb1-32e7-06298fadc1a6,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_000,dbo,Territories,MEDIUM,2026-12-18T14:25:04.767027,2026-12-18T14:25:04.767027,2026-12-18T14:25:04.767027,,False,20,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Territories
+-- Generated: 2026-12-22T08:37:35.767371
+
+ALTER TABLE dbo.Territories
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Territories
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Territories
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Territories
+WHERE OrderDate IS NOT NULL;"
+f6bf6449-255b-87a0-82b2-2b25a26a3c96,DEADLOCK,Deadlock,1a16998c-7648-776e-183f-ea703ff6579e,ce177b4e-0837-b8a3-d261-a7ab3aa2e4f9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_011,public,Inventory,CRITICAL,2026-12-20T15:57:07.767027,2026-12-20T15:57:07.767027,2026-12-22T01:57:07.767027,2026-12-22T16:57:07.767027,True,2,DEADLOCK: Deadlock,[],
+661727dd-a11d-8754-b298-7adce84de78a,DATA_TYPE_MISMATCH,Data Type Mismatch,1a16998c-7648-776e-183f-ea703ff6579e,ce177b4e-0837-b8a3-d261-a7ab3aa2e4f9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_011,public,Inventory,LOW,2026-12-21T08:34:03.767027,2026-12-21T08:34:03.767027,2026-12-23T05:34:03.767027,2026-12-22T10:34:03.767027,True,4,DATA_TYPE_MISMATCH: Data Type Mismatch,[],
+a9d9b54c-645b-5e18-14f8-e83d9d6ab95f,G07,CDC Schema Change,1a16998c-7648-776e-183f-ea703ff6579e,ce177b4e-0837-b8a3-d261-a7ab3aa2e4f9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_011,public,Inventory,LOW,2026-12-21T19:43:35.767027,2026-12-21T19:43:35.767027,2026-12-21T20:43:35.767027,2026-12-24T07:43:35.767027,True,20,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Inventory
+-- Generated: 2026-12-22T08:37:35.767387
+
+ALTER TABLE dbo.Inventory
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Inventory
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Inventory
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Inventory
+WHERE OrderDate IS NOT NULL;"
+a4c52604-b275-8c64-3114-3656ff442a0f,DEADLOCK,Deadlock,ab8ddeb4-5230-dfbd-5553-b2fe6889803e,f50bea63-371e-cd7b-27cd-813047229389,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Finance_SRC_002,dbo,Permissions,LOW,2026-12-18T00:00:27.767027,2026-12-18T00:00:27.767027,2026-12-18T21:00:27.767027,,False,13,DEADLOCK: Deadlock,[],
+2ef05c7f-aca8-4725-b83d-7c41e0359edc,G07,CDC Schema Change,ac2a4f71-a77d-95f1-d7c4-fe9ce1e0fffc,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Supplies,CRITICAL,2026-12-21T13:32:12.767027,2026-12-21T13:32:12.767027,2026-12-22T05:32:12.767027,,False,8,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Supplies
+-- Generated: 2026-12-22T08:37:35.767399
+
+ALTER TABLE dbo.Supplies
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Supplies
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Supplies
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Supplies
+WHERE OrderDate IS NOT NULL;"
+38efeba9-4bc5-fffe-af05-6ce35185a2b4,G07,CDC Schema Change,ac2a4f71-a77d-95f1-d7c4-fe9ce1e0fffc,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Supplies,CRITICAL,2026-12-20T07:12:38.767027,2026-12-20T07:12:38.767027,2026-12-21T07:12:38.767027,,False,14,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Supplies
+-- Generated: 2026-12-22T08:37:35.767403
+
+ALTER TABLE dbo.Supplies
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Supplies
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Supplies
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Supplies
+WHERE OrderDate IS NOT NULL;"
+08ddb968-8684-cd80-bd90-7b445e79c01d,TIMEOUT,Timeout,4c636e95-025f-5543-0997-623ae0723d96,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,audit,Dimensions,MEDIUM,2026-12-19T00:47:18.767027,2026-12-19T00:47:18.767027,2026-12-19T18:47:18.767027,,False,3,TIMEOUT: Timeout,[],
+0cef8846-c521-8265-c46a-eb1d9c50b94a,DEADLOCK,Deadlock,4c636e95-025f-5543-0997-623ae0723d96,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,audit,Dimensions,MEDIUM,2026-12-21T14:15:14.767027,2026-12-21T14:15:14.767027,2026-12-22T13:15:14.767027,2026-12-21T19:15:14.767027,True,7,DEADLOCK: Deadlock,[],
+59327c3e-a63f-b865-2189-0657f2d81514,G07,CDC Schema Change,4c636e95-025f-5543-0997-623ae0723d96,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,audit,Dimensions,HIGH,2026-12-19T22:36:19.767027,2026-12-19T22:36:19.767027,2026-12-21T01:36:19.767027,2026-12-20T10:36:19.767027,True,3,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Dimensions
+-- Generated: 2026-12-22T08:37:35.767419
+
+ALTER TABLE dbo.Dimensions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Dimensions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Dimensions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Dimensions
+WHERE OrderDate IS NOT NULL;"
+916cb1dd-7332-7e54-d366-d0b0381bea1e,G07,CDC Schema Change,6e191042-370b-c063-dd90-e79eb888f6ed,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,analytics,Events,LOW,2026-12-21T18:29:39.767027,2026-12-21T18:29:39.767027,2026-12-22T22:29:39.767027,2026-12-22T17:29:39.767027,True,13,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Events
+-- Generated: 2026-12-22T08:37:35.767425
+
+ALTER TABLE dbo.Events
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Events
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Events
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Events
+WHERE OrderDate IS NOT NULL;"
+680514a4-5a54-8551-100b-d7613334a7bd,G07,CDC Schema Change,6e191042-370b-c063-dd90-e79eb888f6ed,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,analytics,Events,MEDIUM,2026-12-17T21:24:51.767027,2026-12-17T21:24:51.767027,2026-12-18T02:24:51.767027,2026-12-20T20:24:51.767027,True,10,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Events
+-- Generated: 2026-12-22T08:37:35.767430
+
+ALTER TABLE dbo.Events
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Events
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Events
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Events
+WHERE OrderDate IS NOT NULL;"
+64b2af03-080d-3d4d-b39b-52f2e82dd70e,PERMISSION,Permission Denied,f204be89-4a4b-5563-0cf4-77ef18c8a616,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Departments,MEDIUM,2026-12-19T16:49:28.767027,2026-12-19T16:49:28.767027,2026-12-20T21:49:28.767027,2026-12-21T12:49:28.767027,True,15,PERMISSION: Permission Denied,[],
+ba684467-d9a1-03a8-db48-6ffa900ba7ef,NULL_CONSTRAINT,Null Constraint Violation,f204be89-4a4b-5563-0cf4-77ef18c8a616,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,analytics,Departments,CRITICAL,2026-12-19T18:42:46.767027,2026-12-19T18:42:46.767027,2026-12-21T06:42:46.767027,,False,5,NULL_CONSTRAINT: Null Constraint Violation,[],
+9a713bf4-9d96-01ee-2adc-4e59d7b80b94,G07,CDC Schema Change,df85c777-9887-4bfe-c136-9c65ae2ae341,47294739-614f-f3d7-19db-3ad0ddd1dfb2,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_007,dbo,Logs,LOW,2026-12-20T14:30:27.767027,2026-12-20T14:30:27.767027,2026-12-22T14:30:27.767027,2026-12-22T18:30:27.767027,True,4,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Logs
+-- Generated: 2026-12-22T08:37:35.767446
+
+ALTER TABLE dbo.Logs
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Logs
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Logs
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Logs
+WHERE OrderDate IS NOT NULL;"
+da915422-79bb-44df-297a-e41170bb5e82,CONNECTIVITY_ERROR,Connectivity Error,89ecbc51-98cb-aa52-47f5-301988438de2,2bcfbe01-a28d-efe3-9bf0-027312476f57,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_009,public,Dimensions,HIGH,2026-12-20T09:43:29.767027,2026-12-20T09:43:29.767027,2026-12-21T17:43:29.767027,2026-12-21T18:43:29.767027,True,4,CONNECTIVITY_ERROR: Connectivity Error,[],
+4f80e0ee-014f-6d9f-176b-5d3a1b4892bd,G07,CDC Schema Change,89ecbc51-98cb-aa52-47f5-301988438de2,2bcfbe01-a28d-efe3-9bf0-027312476f57,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_009,public,Dimensions,HIGH,2026-12-19T07:56:34.767027,2026-12-19T07:56:34.767027,2026-12-21T04:56:34.767027,,False,18,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Dimensions
+-- Generated: 2026-12-22T08:37:35.767457
+
+ALTER TABLE dbo.Dimensions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Dimensions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Dimensions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Dimensions
+WHERE OrderDate IS NOT NULL;"
+8fb718f1-fac2-804c-c9be-578ae98a5eae,G07,CDC Schema Change,0a4e2552-8005-1b10-66c1-4dca8255da61,c5e7ce8a-3a57-8a8e-a948-8d990bbb2599,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Sales_SRC_006,dbo,Transactions,MEDIUM,2026-12-17T15:04:33.767027,2026-12-17T15:04:33.767027,2026-12-18T18:04:33.767027,2026-12-19T03:04:33.767027,True,3,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Transactions
+-- Generated: 2026-12-22T08:37:35.767463
+
+ALTER TABLE dbo.Transactions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Transactions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Transactions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Transactions
+WHERE OrderDate IS NOT NULL;"
+fb10dc48-d0bb-1df6-342b-af05e5f273d5,NULL_CONSTRAINT,Null Constraint Violation,3e5a87e3-5560-db22-c96b-5edb0cf2b69b,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,public,Permissions,HIGH,2026-12-19T15:30:07.767027,2026-12-19T15:30:07.767027,2026-12-19T20:30:07.767027,2026-12-22T15:30:07.767027,True,14,NULL_CONSTRAINT: Null Constraint Violation,[],
+f2fc035d-24d1-00fa-050e-9e34580d99dd,G07,CDC Schema Change,3e5a87e3-5560-db22-c96b-5edb0cf2b69b,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,public,Permissions,CRITICAL,2026-12-22T02:51:18.767027,2026-12-22T02:51:18.767027,2026-12-22T20:51:18.767027,,False,15,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Permissions
+-- Generated: 2026-12-22T08:37:35.767474
+
+ALTER TABLE dbo.Permissions
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Permissions
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Permissions
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Permissions
+WHERE OrderDate IS NOT NULL;"
+2d290403-4d01-68b1-a22b-7b6364ae239c,G07,CDC Schema Change,cde22f1c-56b6-0afc-ded2-55d0bf1e8366,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,dbo,Users,CRITICAL,2026-12-18T14:47:51.767027,2026-12-18T14:47:51.767027,2026-12-20T13:47:51.767027,,False,17,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Users
+-- Generated: 2026-12-22T08:37:35.767479
+
+ALTER TABLE dbo.Users
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Users
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Users
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Users
+WHERE OrderDate IS NOT NULL;"
+28c66a0f-3e9e-df34-844e-2024c4995f26,G07,CDC Schema Change,cde22f1c-56b6-0afc-ded2-55d0bf1e8366,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,dbo,Users,LOW,2026-12-20T09:34:23.767027,2026-12-20T09:34:23.767027,2026-12-22T08:34:23.767027,,False,15,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Users
+-- Generated: 2026-12-22T08:37:35.767484
+
+ALTER TABLE dbo.Users
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Users
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Users
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Users
+WHERE OrderDate IS NOT NULL;"
+eb7b2076-12c1-eefe-d865-7666b8eea679,UNKNOWN,Unknown Error,cde22f1c-56b6-0afc-ded2-55d0bf1e8366,580d7b71-d8f5-6413-5be6-128e18c26797,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_003,dbo,Users,LOW,2026-12-17T22:12:02.767027,2026-12-17T22:12:02.767027,2026-12-19T21:12:02.767027,,False,14,UNKNOWN: Unknown Error,[],
+e656fcb9-62ff-3592-93b1-9c833ec050ae,NULL_CONSTRAINT,Null Constraint Violation,1519830c-4019-8303-5c45-7e4da79313b8,a3d70628-ece6-6fa2-fd51-66e6451b4cf3,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_010,staging,Payments,LOW,2026-12-20T15:38:28.767027,2026-12-20T15:38:28.767027,2026-12-21T02:38:28.767027,,False,13,NULL_CONSTRAINT: Null Constraint Violation,[],
+f3345891-3247-5204-9f92-876a7771eb00,UNKNOWN,Unknown Error,1519830c-4019-8303-5c45-7e4da79313b8,a3d70628-ece6-6fa2-fd51-66e6451b4cf3,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_010,staging,Payments,CRITICAL,2026-12-21T19:42:18.767027,2026-12-21T19:42:18.767027,2026-12-21T20:42:18.767027,,False,19,UNKNOWN: Unknown Error,[],
+e8967020-e95c-7e98-d4fc-3916a1b5888d,G07,CDC Schema Change,1519830c-4019-8303-5c45-7e4da79313b8,a3d70628-ece6-6fa2-fd51-66e6451b4cf3,bdd640fb-0667-1ad1-1c80-317fa3b1799d,HR_SRC_010,staging,Payments,HIGH,2026-12-22T07:53:00.767027,2026-12-22T07:53:00.767027,2026-12-23T14:53:00.767027,,False,11,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Payments
+-- Generated: 2026-12-22T08:37:35.767503
+
+ALTER TABLE dbo.Payments
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Payments
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Payments
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Payments
+WHERE OrderDate IS NOT NULL;"
+0d5c1cd3-242d-0c9d-31d3-a1f40e0c08ea,G07,CDC Schema Change,24e9bcfd-9647-ff9f-3508-507af622d842,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,warehouse,Metrics,LOW,2026-12-22T08:31:59.767027,2026-12-22T08:31:59.767027,2026-12-24T06:31:59.767027,2026-12-24T17:31:59.767027,True,6,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Metrics
+-- Generated: 2026-12-22T08:37:35.767510
+
+ALTER TABLE dbo.Metrics
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Metrics
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Metrics
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Metrics
+WHERE OrderDate IS NOT NULL;"
+ef399d11-ea76-c310-4a7d-0f8e58b55c33,G07,CDC Schema Change,24e9bcfd-9647-ff9f-3508-507af622d842,35a240ae-5af3-0553-5ec4-2e0829a3b2e9,bdd640fb-0667-1ad1-1c80-317fa3b1799d,Marketing_SRC_008,warehouse,Metrics,CRITICAL,2026-12-21T08:29:20.767027,2026-12-21T08:29:20.767027,2026-12-22T02:29:20.767027,2026-12-23T01:29:20.767027,True,10,CDC schema change detected - source schema diverged from target,"['OrderDate', 'TotalAmount']","-- CDC Schema Change Remediation Script
+-- Table: Metrics
+-- Generated: 2026-12-22T08:37:35.767515
+
+ALTER TABLE dbo.Metrics
+ADD OrderDate DATETIME NULL;
+
+ALTER TABLE dbo.Metrics
+ADD TotalAmount DECIMAL(12, 2) NULL;
+
+UPDATE dbo.Metrics
+SET OrderDate = GETDATE()
+WHERE OrderDate IS NULL;
+
+-- Verification query
+SELECT COUNT(*) as row_count
+FROM dbo.Metrics
+WHERE OrderDate IS NOT NULL;"

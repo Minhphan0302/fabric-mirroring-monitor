@@ -1,0 +1,86 @@
+[
+  {
+    "SourceServer": "sqlserver-prod-00.company.com",
+    "ConnectionId": "mirror-000",
+    "DefaultDatabase": "Sales_SRC_000",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-01.company.com",
+    "ConnectionId": "mirror-001",
+    "DefaultDatabase": "Marketing_SRC_001",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "sqlserver-prod-02.company.com",
+    "ConnectionId": "mirror-002",
+    "DefaultDatabase": "Finance_SRC_002",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-03.company.com",
+    "ConnectionId": "mirror-003",
+    "DefaultDatabase": "Sales_SRC_003",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "sqlserver-prod-04.company.com",
+    "ConnectionId": "mirror-004",
+    "DefaultDatabase": "Marketing_SRC_004",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-05.company.com",
+    "ConnectionId": "mirror-005",
+    "DefaultDatabase": "Finance_SRC_005",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "sqlserver-prod-06.company.com",
+    "ConnectionId": "mirror-006",
+    "DefaultDatabase": "Sales_SRC_006",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-07.company.com",
+    "ConnectionId": "mirror-007",
+    "DefaultDatabase": "Marketing_SRC_007",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "sqlserver-prod-08.company.com",
+    "ConnectionId": "mirror-008",
+    "DefaultDatabase": "Finance_SRC_008",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-09.company.com",
+    "ConnectionId": "mirror-009",
+    "DefaultDatabase": "Sales_SRC_009",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "sqlserver-prod-10.company.com",
+    "ConnectionId": "mirror-010",
+    "DefaultDatabase": "Marketing_SRC_010",
+    "Environment": "demo",
+    "IsActive": 1
+  },
+  {
+    "SourceServer": "postgres-prod-11.company.com",
+    "ConnectionId": "mirror-011",
+    "DefaultDatabase": "Finance_SRC_011",
+    "Environment": "demo",
+    "IsActive": 1
+  }
+]

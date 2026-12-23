@@ -1,0 +1,42 @@
+[
+  {
+    "error_id": "err-001",
+    "error_code": "G07",
+    "error_name": "CDC Schema Change",
+    "severity": "HIGH",
+    "is_recoverable": true,
+    "remediation_category": "SCHEMA_SYNC"
+  },
+  {
+    "error_id": "err-002",
+    "error_code": "CONSTRAINT_VIOLATION",
+    "error_name": "Constraint Violation",
+    "severity": "MEDIUM",
+    "is_recoverable": true,
+    "remediation_category": "ERROR_RESET"
+  },
+  {
+    "error_id": "err-003",
+    "error_code": "CONNECTIVITY_ERROR",
+    "error_name": "Connectivity Error",
+    "severity": "CRITICAL",
+    "is_recoverable": true,
+    "remediation_category": "ERROR_RESET"
+  },
+  {
+    "error_id": "err-004",
+    "error_code": "TIMEOUT",
+    "error_name": "Timeout",
+    "severity": "MEDIUM",
+    "is_recoverable": true,
+    "remediation_category": "ERROR_RESET"
+  },
+  {
+    "error_id": "err-005",
+    "error_code": "DATA_TYPE_MISMATCH",
+    "error_name": "Data Type Mismatch",
+    "severity": "HIGH",
+    "is_recoverable": false,
+    "remediation_category": "SCHEMA_SYNC"
+  }
+]

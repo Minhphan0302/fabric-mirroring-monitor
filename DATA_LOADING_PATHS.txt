@@ -1,0 +1,239 @@
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                        DATA LOADING PATHS - REFERENCE DOCUMENT
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+PROJECT:      Fabric Mirroring Monitor
+DATE:         2026-12-23
+AUDIT:        Data provenance and loading paths verification
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    RUNTIME DATA FILES (Used by Dashboard)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+The following 8 files are the ONLY data sources used at runtime:
+
+1. data/replication_current.json
+   ├─ Source: Generated from data/demo/fact_replication_status.json
+   ├─ Rows: 432
+   ├─ Type: Replication snapshot (current status)
+   ├─ Usage: Real-time metrics, dashboard KPIs
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+2. data/replication_history.json
+   ├─ Source: Generated from data/demo/fact_replication_status.json
+   ├─ Rows: 4,752
+   ├─ Type: Replication history (30-day snapshots)
+   ├─ Usage: Trend analysis, time-series charts
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+3. data/replication_error_log.json
+   ├─ Source: Generated from data/demo/fact_error_events.json
+   ├─ Rows: 37
+   ├─ Type: Error events with resolution tracking
+   ├─ Usage: Error analysis page, remediation workflow
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+4. data/stg_replication_status.json
+   ├─ Source: Generated from data/demo/fact_batch_executions.json
+   ├─ Rows: 100
+   ├─ Type: Batch execution history
+   ├─ Usage: Batch performance metrics page
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+5. data/mirroring_monitor_config.json
+   ├─ Source: Generated from data/demo/dim_mirrors.json
+   ├─ Rows: 12
+   ├─ Type: Mirrored database configuration
+   ├─ Usage: Database list, workspace mapping
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+6. data/replication_server_connection.json
+   ├─ Source: Generated from data/demo/dim_mirrors.json
+   ├─ Rows: 12
+   ├─ Type: Server connection metadata
+   ├─ Usage: Server topology reference
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+7. data/replication_fix_server.json
+   ├─ Source: Synthetic metadata
+   ├─ Rows: 1
+   ├─ Type: Remediation reference data
+   ├─ Usage: Remediation center page
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+8. data/snapshot-metadata.json
+   ├─ Source: Generated from data/demo/metadata.json
+   ├─ Rows: 1
+   ├─ Type: Metadata and KPI validation
+   ├─ Usage: Build-time validation, dashboard reference
+   └─ Status: ✅ VERIFIED SYNTHETIC
+
+TOTAL: 5,347 rows ✅ 100% SYNTHETIC
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    SOURCE DATASETS (data/demo/ Directory)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+All runtime datasets are generated from these synthetic source tables:
+
+Dimension Tables:
+  ├─ dim_workspaces.json     (1 row)      - Workspace definitions
+  ├─ dim_mirrors.json        (12 rows)    - Mirrored database definitions
+  ├─ dim_tables.json         (432 rows)   - Table definitions
+  ├─ dim_dates.json          (5 rows)     - Date dimension
+  └─ dim_errors.json         (5 rows)     - Error category definitions
+
+Fact Tables:
+  ├─ fact_replication_status.json    (4,752 rows) - Replication events
+  ├─ fact_error_events.json          (37 rows)    - Error occurrences
+  └─ fact_batch_executions.json      (100 rows)   - Batch execution history
+
+Metadata:
+  └─ metadata.json           (1 row)     - Generation metadata
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    CODE IMPORT PATHS (src/data.ts)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+File: src/data.ts (Lines 18-25)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Line 18:  import configJson from "../data/mirroring_monitor_config.json"
+Line 19:  import currentJson from "../data/replication_current.json"
+Line 20:  import historyJson from "../data/replication_history.json"
+Line 21:  import errorsJson from "../data/replication_error_log.json"
+Line 22:  import stagingJson from "../data/stg_replication_status.json"
+Line 23:  import serverJson from "../data/replication_server_connection.json"
+Line 24:  import fixesJson from "../data/replication_fix_server.json"
+Line 25:  import metadataJson from "../data/snapshot-metadata.json"
+
+CHARACTERISTICS:
+  ✅ All paths relative (portable)
+  ✅ All point to data/ directory
+  ✅ No fallback paths or conditionals
+  ✅ Type-safe with TypeScript interfaces
+  ✅ No environment variable dependencies
+  ✅ No external API calls
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    DATA FLOW DIAGRAM
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+SOURCE GENERATION:
+  scripts/generate_synthetic_data.py
+       ↓
+  Creates data/demo/*.json (synthetic base data)
+       ↓
+  Fixed seed for reproducibility
+
+TRANSFORMATION:
+  scripts/transform_synthetic_data.py
+       ↓
+  Reads: data/demo/dim_*.json and data/demo/fact_*.json
+  Process: Joins, transforms, validates
+  Writes: data/*.json (transformed datasets)
+
+RUNTIME IMPORT:
+  src/data.ts
+       ↓
+  Imports from ../data/*.json
+  Exports: config, current, history, errors, staging, etc.
+       ↓
+  Used by React components
+
+BUILD & PACKAGING:
+  npm run build
+       ├─ Vite bundles all imports
+       ├─ All 5,347 records inlined
+       └─ Output: dist/Interactive_Report.html
+
+DEPLOYMENT:
+  GitHub Pages / Standalone HTML
+       ↓
+  Offline operation (all data embedded)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    PATHS NOT USED (Verified Absence)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+Path Type                   Status           Verification
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+data/original/              NOT USED         ✅ Not present in codebase
+data/backup/                NOT USED         ✅ Not present in codebase
+data/legacy/                NOT USED         ✅ Not present in codebase
+data/source/ (at runtime)   NOT IMPORTED     ✅ CSV staging only (excluded from Git)
+
+Code Scan Results:
+  Search: "data/original|data/source|data/backup" in src/
+  Result: ✅ 0 matches
+
+  Search: Fallback logic, try/catch with alternate paths
+  Result: ✅ None found
+
+  Search: Environment variables for company servers
+  Result: ✅ None found
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    BUILD VALIDATION
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+The build process validates data sources:
+
+npm run build
+  ├─ tsc -b
+  │  └─ Compiles TypeScript (0 errors, 0 warnings)
+  │
+  ├─ node scripts/validate-dashboard.mjs
+  │  ├─ Reads 8 JSON files from data/
+  │  ├─ Validates 18 KPIs against snapshot-metadata.json
+  │  └─ Result: ✅ 18/18 pass
+  │
+  ├─ vite build
+  │  ├─ Bundles all imports
+  │  ├─ Embeds all 5,347 records inline
+  │  └─ Output: 3,589 KB
+  │
+  └─ node scripts/package-report.mjs
+     ├─ Verifies synthetic data embedded (MirroredDatabaseId found)
+     ├─ Rejects real company data (spms-ph-main-zero NOT found)
+     ├─ Confirms no external references
+     └─ Output: dist/Interactive_Report.html
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                    DOCUMENTATION & REFERENCES
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+For complete details, see:
+
+1. DATA_PROVENANCE_AUDIT.md
+   - Full data provenance verification
+   - Code-level analysis
+   - Build process verification
+   - Security checks
+
+2. GITHUB_PUBLICATION_REPORT.md
+   - Cleanup summary
+   - Files preserved and removed
+   - Publication readiness checklist
+
+3. README.md
+   - Project overview
+   - Technology stack
+   - Data model summary
+   - Deployment instructions
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+                            CONCLUSION
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+✅ Dashboard loads from exactly 8 synthetic datasets
+✅ All 5,347 records traced to data/demo/ source
+✅ Zero dependencies on data/original/, data/source/, or data/backup/
+✅ Build process validates data integrity
+✅ No hardcoded production paths or credentials
+✅ No external API dependencies at runtime
+✅ Fully self-contained for offline operation
+
+STATUS: Ready for GitHub publication
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════
