@@ -68,3 +68,5 @@ mcp.config.js
 # Local configuration
 /.vscode/mcp.json
 !/package-lock.json
+
+!/docs/validation-results.md
